@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Llibre{% endblock %}
+
+{% block body %}
+    <h1>Edit Llibre</h1>
+
+    {{ include('llibre/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_llibre_index') }}">back to list</a>
+
+    {{ include('llibre/_delete_form.html.twig') }}
+{% endblock %}

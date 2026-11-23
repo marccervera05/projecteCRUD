@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Llibre{% endblock %}
+
+{% block body %}
+    <h1>Create new Llibre</h1>
+
+    {{ include('llibre/_form.html.twig') }}
+
+    <a href="{{ path('app_llibre_index') }}">back to list</a>
+{% endblock %}

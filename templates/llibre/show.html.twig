@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Llibre{% endblock %}
+
+{% block body %}
+    <h1>Llibre</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ llibre.id }}</td>
+            </tr>
+            <tr>
+                <th>Titol</th>
+                <td>{{ llibre.titol }}</td>
+            </tr>
+            <tr>
+                <th>Autor</th>
+                <td>{{ llibre.autor }}</td>
+            </tr>
+            <tr>
+                <th>AnyPublicacio</th>
+                <td>{{ llibre.anyPublicacio }}</td>
+            </tr>
+            <tr>
+                <th>Genere</th>
+                <td>{{ llibre.genere }}</td>
+            </tr>
+            <tr>
+                <th>Disponible</th>
+                <td>{{ llibre.disponible ? 'Yes' : 'No' }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_llibre_index') }}">back to list</a>
+
+    <a href="{{ path('app_llibre_edit', {'id': llibre.id}) }}">edit</a>
+
+    {{ include('llibre/_delete_form.html.twig') }}
+{% endblock %}

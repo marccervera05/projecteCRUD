@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Llibre index{% endblock %}
+
+{% block body %}
+    <h1>Llibre index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Titol</th>
+                <th>Autor</th>
+                <th>AnyPublicacio</th>
+                <th>Genere</th>
+                <th>Disponible</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for llibre in llibres %}
+            <tr>
+                <td>{{ llibre.id }}</td>
+                <td>{{ llibre.titol }}</td>
+                <td>{{ llibre.autor }}</td>
+                <td>{{ llibre.anyPublicacio }}</td>
+                <td>{{ llibre.genere }}</td>
+                <td>{{ llibre.disponible ? 'Yes' : 'No' }}</td>
+                <td>
+                    <a href="{{ path('app_llibre_show', {'id': llibre.id}) }}">show</a>
+                    <a href="{{ path('app_llibre_edit', {'id': llibre.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_llibre_new') }}">Create new</a>
+{% endblock %}
