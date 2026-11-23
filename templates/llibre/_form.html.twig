@@ -1,4 +1,7 @@
-{{ form_start(form) }}
+{{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
     {{ form_widget(form) }}
-    <button class="btn">{{ button_label|default('Save') }}</button>
+    <div class="d-flex gap-2">
+        <button class="btn btn-primary">{{ button_label|default('Desar') }}</button>
+        <a href="{{ path('app_llibre_index') }}" class="btn btn-outline-secondary">Cancel·lar</a>
+    </div>
 {{ form_end(form) }}

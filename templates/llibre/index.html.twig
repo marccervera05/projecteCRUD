@@ -1,43 +1,46 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Llibre index{% endblock %}
+{% block title %}Llibres{% endblock %}
 
 {% block body %}
-    <h1>Llibre index</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Llibres</h1>
+        <a href="{{ path('app_llibre_new') }}" class="btn btn-primary">+ Nou llibre</a>
+    </div>
 
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Id</th>
-                <th>Titol</th>
-                <th>Autor</th>
-                <th>AnyPublicacio</th>
-                <th>Genere</th>
-                <th>Disponible</th>
-                <th>actions</th>
-            </tr>
-        </thead>
-        <tbody>
-        {% for llibre in llibres %}
-            <tr>
-                <td>{{ llibre.id }}</td>
-                <td>{{ llibre.titol }}</td>
-                <td>{{ llibre.autor }}</td>
-                <td>{{ llibre.anyPublicacio }}</td>
-                <td>{{ llibre.genere }}</td>
-                <td>{{ llibre.disponible ? 'Yes' : 'No' }}</td>
-                <td>
-                    <a href="{{ path('app_llibre_show', {'id': llibre.id}) }}">show</a>
-                    <a href="{{ path('app_llibre_edit', {'id': llibre.id}) }}">edit</a>
-                </td>
-            </tr>
-        {% else %}
-            <tr>
-                <td colspan="7">no records found</td>
-            </tr>
-        {% endfor %}
-        </tbody>
-    </table>
-
-    <a href="{{ path('app_llibre_new') }}">Create new</a>
+    <div class="card shadow-sm">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>Títol</th>
+                        <th>Autor</th>
+                        <th>Any</th>
+                        <th>Gènere</th>
+                        <th>Estat</th>
+                        <th class="text-end">Accions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for llibre in llibres %}
+                    <tr>
+                        <td class="fw-semibold">{{ llibre.titol }}</td>
+                        <td>{{ llibre.autor }}</td>
+                        <td>{{ llibre.anyPublicacio ?? '—' }}</td>
+                        <td>{{ llibre.genere ?? '—' }}</td>
+                        <td>{{ include('llibre/_estat.html.twig') }}</td>
+                        <td class="text-end text-nowrap">
+                            <a href="{{ path('app_llibre_show', {'id': llibre.id}) }}" class="btn btn-sm btn-outline-secondary">Veure</a>
+                            <a href="{{ path('app_llibre_edit', {'id': llibre.id}) }}" class="btn btn-sm btn-outline-primary">Editar</a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">Encara no hi ha cap llibre.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 {% endblock %}

@@ -1,11 +1,12 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}New Llibre{% endblock %}
+{% block title %}Nou llibre{% endblock %}
 
 {% block body %}
-    <h1>Create new Llibre</h1>
-
-    {{ include('llibre/_form.html.twig') }}
-
-    <a href="{{ path('app_llibre_index') }}">back to list</a>
+    <div class="card shadow-sm" style="max-width: 640px">
+        <div class="card-body">
+            <h1 class="h3 mb-3">Nou llibre</h1>
+            {{ include('llibre/_form.html.twig', {'button_label': 'Crear'}) }}
+        </div>
+    </div>
 {% endblock %}

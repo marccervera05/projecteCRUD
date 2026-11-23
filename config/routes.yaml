@@ -9,3 +9,10 @@
 
 controllers:
     resource: routing.controllers
+
+# La portada redirigeix al llistat de llibres
+home:
+    path: /
+    controller: Symfony\Bundle\FrameworkBundle\Controller\RedirectController
+    defaults:
+        route: app_llibre_index

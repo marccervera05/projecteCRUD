@@ -18,7 +18,7 @@ final class LlibreController extends AbstractController
     public function index(LlibreRepository $llibreRepository): Response
     {
         return $this->render('llibre/index.html.twig', [
-            'llibres' => $llibreRepository->findAll(),
+            'llibres' => $llibreRepository->findBy([], ['titol' => 'ASC']),
         ]);
     }
 
@@ -32,6 +32,7 @@ final class LlibreController extends AbstractController
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->persist($llibre);
             $entityManager->flush();
+            $this->addFlash('success', 'Llibre creat correctament.');
 
             return $this->redirectToRoute('app_llibre_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -58,6 +59,7 @@ final class LlibreController extends AbstractController
 
         if ($form->isSubmitted() && $form->isValid()) {
             $entityManager->flush();
+            $this->addFlash('success', 'Llibre actualitzat.');
 
             return $this->redirectToRoute('app_llibre_index', [], Response::HTTP_SEE_OTHER);
         }
@@ -74,6 +76,7 @@ final class LlibreController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$llibre->getId(), $request->getPayload()->getString('_token'))) {
             $entityManager->remove($llibre);
             $entityManager->flush();
+            $this->addFlash('success', 'Llibre esborrat.');
         }
 
         return $this->redirectToRoute('app_llibre_index', [], Response::HTTP_SEE_OTHER);
