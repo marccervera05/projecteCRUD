@@ -4,7 +4,6 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>{% block title %}Biblioteca{% endblock %} · Biblioteca</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>📚</text></svg>">
         {% block stylesheets %}
         {% endblock %}
 
@@ -15,7 +14,7 @@
     <body>
         <nav class="navbar navbar-expand navbar-dark bg-primary mb-4">
             <div class="container">
-                <a class="navbar-brand" href="{{ path('app_llibre_index') }}">📚 Biblioteca</a>
+                <a class="navbar-brand" href="{{ path('app_llibre_index') }}">Biblioteca</a>
                 <div class="navbar-nav">
                     <a class="nav-link" href="{{ path('app_llibre_index') }}">Llibres</a>
                     <a class="nav-link" href="{{ path('app_llibre_new') }}">Nou llibre</a>

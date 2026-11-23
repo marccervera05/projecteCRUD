@@ -1,4 +1,4 @@
-# 📚 Biblioteca: CRUD amb Symfony
+# Biblioteca: CRUD amb Symfony
 
 Aplicació web per gestionar els llibres d'una biblioteca: llistar, crear, veure, editar i esborrar llibres.
 Feta amb **Symfony 7.4**, **Doctrine** sobre **SQLite** i **Bootstrap 5**.

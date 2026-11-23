@@ -1,3 +1,9 @@
+/* Estils propis. La resta ve de Bootstrap (importat a assets/app.js) */
 body {
     background-color: #f5f6f8;
+}
+
+/* Targeta dels formularis i de la fitxa d'un llibre */
+.fitxa {
+    max-width: 640px;
 }
