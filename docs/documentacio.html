@@ -52,7 +52,7 @@ mostra camps de text, numèrics i una casella de selecció, i es poden aplicar v
     <tr><td>PHP (XAMPP)</td><td>8.2.12</td><td>Llenguatge. Cal l'extensió <code>pdo_sqlite</code> (ja ve activada a XAMPP)</td></tr>
     <tr><td>Composer</td><td>2.10.3</td><td>Gestor de dependències de PHP</td></tr>
     <tr><td>Symfony CLI</td><td>5.22.2</td><td>Crear el projecte i servidor local</td></tr>
-    <tr><td>Symfony</td><td>7.4.23</td><td>Framework</td></tr>
+    <tr><td>Symfony</td><td>7.4.25</td><td>Framework</td></tr>
     <tr><td>Git</td><td>2.55</td><td>Control de versions</td></tr>
 </table>
 <p>He comprovat que PHP té el driver de SQLite amb <code>php -m | grep -i sqlite</code>, que ha retornat <code>pdo_sqlite</code>.</p>
@@ -263,9 +263,18 @@ El <code>--webapp</code> inclou Symfony UX Turbo, que envia els formularis amb <
 Per això el codi generat per <code>make:crud</code> redirigeix amb codi <b>303</b> i retorna <b>422</b> quan hi ha errors de validació:
 són els codis que Turbo necessita per saber si ha de navegar o tornar a pintar el formulari. Ho he comprovat al profiler (la barra inferior mostra el 422).</div>
 
+<div class="problema"><b>Dependències amb vulnerabilitats conegudes</b>
+Abans d'entregar he executat <code>composer audit</code>, que revisa les dependències contra la base de dades d'avisos de seguretat.
+Va trobar 28 avisos en paquets de Symfony i Twig, publicats després de crear el projecte.
+<b>Solució:</b> <code>composer update "symfony/*" "twig/*" --with-all-dependencies</code>. Són actualitzacions de pegat dins de la mateixa versió
+(Symfony 7.4.23 a 7.4.25), així que no trenquen res. Després he tornat a passar <code>composer audit</code> (cap avís) i els <code>lint</code> de Symfony.</div>
+
 <h2>13. Repositori i commits</h2>
 <p>He anat fent commits a cada fase perquè l'historial expliqui el procés:</p>
-<pre><code>e90c589 Afegir fixtures amb llibres de prova i README
+<pre><code>c1a57cc Netejar codi, comentaris en català i actualitzar dependències per seguretat
+56facd0 Treure emoticones, dades de prova genèriques i estils en fitxers CSS
+a188471 Afegir documentació del procés (PDF) i captures
+e90c589 Afegir fixtures amb llibres de prova i README
 9b52e0b Integrar Bootstrap 5 (AssetMapper), form theme, validacions i traducció al català
 a10e67c Configurar SQLite, entitat Llibre, migració i make:crud
 21587f7 Add webapp packages                 (generat per symfony new)
