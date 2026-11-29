@@ -11,9 +11,13 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 
+/**
+ * CRUD de llibres, generat amb make:crud i adaptat.
+ */
 #[Route('/llibre')]
 final class LlibreController extends AbstractController
 {
+    // Llistat de tots els llibres ordenats per títol
     #[Route(name: 'app_llibre_index', methods: ['GET'])]
     public function index(LlibreRepository $llibreRepository): Response
     {
@@ -22,6 +26,7 @@ final class LlibreController extends AbstractController
         ]);
     }
 
+    // Mostra el formulari de creació i, si és vàlid, desa el llibre nou
     #[Route('/new', name: 'app_llibre_new', methods: ['GET', 'POST'])]
     public function new(Request $request, EntityManagerInterface $entityManager): Response
     {
@@ -43,6 +48,7 @@ final class LlibreController extends AbstractController
         ]);
     }
 
+    // Fitxa d'un llibre. Symfony el busca per l'id i retorna 404 si no existeix
     #[Route('/{id}', name: 'app_llibre_show', methods: ['GET'])]
     public function show(Llibre $llibre): Response
     {
@@ -51,6 +57,7 @@ final class LlibreController extends AbstractController
         ]);
     }
 
+    // Mostra el formulari d'edició i, si és vàlid, desa els canvis
     #[Route('/{id}/edit', name: 'app_llibre_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Llibre $llibre, EntityManagerInterface $entityManager): Response
     {
@@ -70,6 +77,7 @@ final class LlibreController extends AbstractController
         ]);
     }
 
+    // Esborra el llibre només si el token CSRF és correcte
     #[Route('/{id}', name: 'app_llibre_delete', methods: ['POST'])]
     public function delete(Request $request, Llibre $llibre, EntityManagerInterface $entityManager): Response
     {

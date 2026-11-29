@@ -26,8 +26,8 @@
                     <tr>
                         <td class="fw-semibold">{{ llibre.titol }}</td>
                         <td>{{ llibre.autor }}</td>
-                        <td>{{ llibre.anyPublicacio ?? '—' }}</td>
-                        <td>{{ llibre.genere ?? '—' }}</td>
+                        <td>{{ llibre.anyPublicacio ?? '-' }}</td>
+                        <td>{{ llibre.genere ?? '-' }}</td>
                         <td>{{ include('llibre/_estat.html.twig') }}</td>
                         <td class="text-end text-nowrap">
                             <a href="{{ path('app_llibre_show', {'id': llibre.id}) }}" class="btn btn-sm btn-outline-secondary">Veure</a>
